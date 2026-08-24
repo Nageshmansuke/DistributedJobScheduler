@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-canvas: #070b12;
+  --color-surface: #0c1420;
+  --color-panel: #111c2a;
+  --color-line: #1c2c3f;
+  --color-accent: #22d3ee;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  background:
+    radial-gradient(1100px 480px at 8% -12%, rgba(34, 211, 238, 0.1), transparent 55%),
+    radial-gradient(900px 420px at 100% 0%, rgba(99, 102, 241, 0.08), transparent 50%),
+    var(--color-canvas);
+  color: #e2e8f0;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.pq-grid {
+  background-image:
+    linear-gradient(rgba(28, 44, 63, 0.45) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(28, 44, 63, 0.45) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.pq-glow {
+  box-shadow: 0 0 80px rgba(34, 211, 238, 0.12);
+}
+
+.pq-input {
+  @apply w-full min-h-10 rounded-lg border border-slate-700/80 bg-slate-950/80 px-3 py-2 text-sm text-slate-100 outline-none transition placeholder:text-slate-500 focus:border-cyan-400/70 focus:ring-2 focus:ring-cyan-400/20;
+}
+
+.pq-select {
+  @apply min-h-10 rounded-lg border border-slate-700/80 bg-slate-950/80 px-3 py-2 text-sm text-slate-100 outline-none transition focus:border-cyan-400/70 focus:ring-2 focus:ring-cyan-400/20;
+}
+
+.pq-btn-primary {
+  @apply inline-flex min-h-10 items-center justify-center rounded-lg bg-cyan-400 px-3.5 py-2 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.pq-btn-secondary {
+  @apply inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-600/80 bg-slate-900/60 px-3.5 py-2 text-sm font-medium text-slate-200 transition hover:border-slate-500 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.pq-btn-danger {
+  @apply inline-flex min-h-10 items-center justify-center rounded-lg border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-sm font-medium text-rose-200 transition hover:bg-rose-500/20 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.pq-link {
+  @apply text-cyan-300 transition hover:text-cyan-200 hover:underline;
+}
+
+.pq-card {
+  @apply rounded-xl border border-slate-800/80 bg-slate-900/40;
+}
+
+.pq-label {
+  @apply block text-sm text-slate-300;
+}
+
+.pq-nav {
+  @apply fixed inset-y-0 left-0 z-50 flex w-64 shrink-0 flex-col border-r border-slate-800/80 bg-surface transition-transform duration-200;
+  transform: translateX(-100%);
+}
+
+.pq-nav-open {
+  transform: translateX(0);
+}
+
+@media (min-width: 1024px) {
+  .pq-nav {
+    @apply static translate-x-0;
+    transform: none;
+  }
+}
