@@ -253,7 +253,7 @@ backend/                 API, worker, scheduler, Prisma, tests
 frontend/                React dashboard
 docker-compose.yml       Postgres 16 + Redis 7
 .env.example
-docs/                    architecture, API, database, decisions
+GUIDE.md                 project guide
 ```
 
 There are no Docker images for the API, worker, scheduler, or frontend.
@@ -262,7 +262,7 @@ There are no Docker images for the API, worker, scheduler, or frontend.
 
 ## API and data
 
-REST under `/api/v1` with `{ success, data | error, requestId }`. Register and login are public; other `/api/v1` routes need `Authorization: Bearer`. Endpoint list: [docs/api.md](docs/api.md), [docs/openapi.yaml](docs/openapi.yaml).
+REST under `/api/v1` with `{ success, data | error, requestId }`. Register and login are public; other `/api/v1` routes need `Authorization: Bearer`. The endpoints are defined in [backend/src/routes](backend/src/routes).
 
 Core tables: `organizations` → `projects` → `queues` (1:1 `retry_policies`) → `jobs`. Attempts live in `job_executions`. Workers and `worker_heartbeats` are project-scoped. Exhausted jobs get a `dead_letter_jobs` row. DAG edges are `job_dependencies`. Optional AI rows are `failure_analyses` and never drive job state.
 
